@@ -22,7 +22,7 @@ body::before {
   pointer-events: none;
 }
 
-time, span {
+time {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -53,6 +53,8 @@ p {
   line-height: 1.45;
 }
 
-span {
-  font-size: 7vmin;
+main img {
+  display: block;
+  margin-inline: auto;
+  position: relative;
 }
