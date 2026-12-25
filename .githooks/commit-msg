@@ -1,0 +1,9 @@
+#!/bin/sh
+subject=$(head -n 1 "$1" | tr -d '\r') || exit 1
+types='build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test'
+if ! printf '%s\n' "$subject" | LC_ALL=C grep -Eq "^($types)\([^)[:space:](]+\)!?: [^[:space:]].* \(#[1-9][0-9]*\)$"; then
+    echo "Ожидается тип(модуль): описание (#номер GitHub Issue)" >&2
+    echo "Пример: fix(combat): исправить расчёт урона (#42)" >&2
+    echo "Типы: $types" >&2
+    exit 1
+fi
