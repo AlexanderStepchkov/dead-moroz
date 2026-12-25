@@ -10,6 +10,7 @@ clock.textContent = start.toLocaleTimeString('ru-RU', { timeZone: 'UTC' })
 document.querySelector('main p')!.textContent = title.goal
 
 const hero = document.querySelector<HTMLImageElement>('main img')!
+hero.alt = title.heroAlt
 hero.src = moroz.url
 hero.width = moroz.width * moroz.scale
 hero.height = moroz.height * moroz.scale
