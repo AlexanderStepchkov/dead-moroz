@@ -38,6 +38,9 @@ test('стартовая страница и все её ресурсы загр
   })
 
   await page.goto(previewURL)
+  if (await page.evaluate(() => document.styleSheets.length === 0)) {
+    errors.push('Не загружены стили стартовой страницы')
+  }
   // В собранном HTML имена CSS и JS уже содержат хеши их содержимого.
   const buildId = hash('sha256', await readFile('dist/index.html'))
   await testInfo.attach('Загрузка', {
