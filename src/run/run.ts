@@ -17,24 +17,29 @@ export function createRun(seed: number) {
   let origin: number | undefined
   let accounted = 0
 
-  function step(count: number, input: Direction) {
-    if (state.pauseReason || !Number.isSafeInteger(count) || count < 0) return 0
+  function move(input: Direction) {
     const length = Math.hypot(input.x, input.y)
-    if (count && length) {
-      state.lastDirection = { x: input.x / length, y: input.y / length }
-    }
-    const distance = length ? speed / ticksPerSecond : 0
+    if (!length) return
+    const scale = speed / ticksPerSecond / length
+    const { x, y } = hero
+    hero.x = Math.max(footprint.side, Math.min(field.width - footprint.side, x + input.x * scale))
+    hero.y = Math.max(field.hud + footprint.above, Math.min(field.height - footprint.radius, y + input.y * scale))
+    const dx = hero.x - x
+    const dy = hero.y - y
+    const distance = Math.hypot(dx, dy)
+    if (distance) state.lastDirection = { x: dx / distance, y: dy / distance }
+  }
+
+  function step(count: number, input: Direction | ((tick: number) => Direction)) {
+    if (state.pauseReason || !Number.isSafeInteger(count) || count < 0) return 0
     for (let i = 0; i < count; i++) {
-      const x = hero.x + state.lastDirection.x * distance
-      const y = hero.y + state.lastDirection.y * distance
-      hero.x = Math.max(footprint.side, Math.min(field.width - footprint.side, x))
-      hero.y = Math.max(field.hud + footprint.above, Math.min(field.height - footprint.radius, y))
+      move(typeof input === 'function' ? input(state.tick) : input)
       state.tick++
     }
     return count
   }
 
-  function frame(nowMs: number, input: Direction) {
+  function frame(nowMs: number, input: (tick: number) => Direction) {
     if (state.pauseReason) return 0
     origin ??= nowMs
     // Считаем целые шаги от начала серии кадров, без накопления ошибок округления.
@@ -48,7 +53,7 @@ export function createRun(seed: number) {
 
   return {
     frame, step,
-    view: state as Readonly<typeof state> & { readonly hero: Readonly<Direction> },
+    view: state as { readonly [K in keyof typeof state]: Readonly<(typeof state)[K]> },
     getState: () => structuredClone(state),
     pause(reason: PauseReason) {
       state.pauseReason ??= reason

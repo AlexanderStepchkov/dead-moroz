@@ -57,18 +57,26 @@ resume.onclick = () => {
   pauseMenu.hidden = true
 }
 
+const movement = {
+  right: ['KeyD', 'ArrowRight'],
+  left: ['KeyA', 'ArrowLeft'],
+  down: ['KeyS', 'ArrowDown'],
+  up: ['KeyW', 'ArrowUp'],
+}
+const movementCodes = new Set(Object.values(movement).flat())
+
 function direction() {
-  const down = (letter: string, arrow: string) => Number(held.has(letter) || held.has(arrow))
+  const down = (codes: string[]) => Number(codes.some(code => held.has(code)))
   return {
-    x: down('KeyD', 'ArrowRight') - down('KeyA', 'ArrowLeft'),
-    y: down('KeyS', 'ArrowDown') - down('KeyW', 'ArrowUp'),
+    x: down(movement.right) - down(movement.left),
+    y: down(movement.down) - down(movement.up),
   }
 }
 
 window.addEventListener('keydown', event => {
   if (!run || run.view.pauseReason || event.ctrlKey || event.metaKey || event.altKey) return
-  if (event.code === 'Escape') pause('escape')
-  if (/^(Key[WASD]|Arrow(Up|Down|Left|Right))$/.test(event.code)) {
+  if (event.code === 'Escape' && !event.repeat) pause('escape')
+  if (movementCodes.has(event.code)) {
     event.preventDefault()
     if (!event.repeat) held.add(event.code)
   }
@@ -86,7 +94,7 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get('debug') ===
 }
 
 function frame(now: number) {
-  if (!manual && run?.frame(now, direction())) render()
+  if (!manual && run?.frame(now, direction)) render()
   requestAnimationFrame(frame)
 }
 requestAnimationFrame(frame)

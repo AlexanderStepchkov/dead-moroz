@@ -58,6 +58,8 @@ test('поляна, физические клавиши, пауза и повт�
   await expect(page.locator('header time')).toHaveText('23:57:31')
   const resume = page.getByRole('button', { name: 'Продолжить' })
   await resume.click()
+  await page.dispatchEvent('body', 'keydown', { code: 'Escape', repeat: true })
+  expect((await state()).pauseReason).toBeNull()
   await page.keyboard.down('ArrowUp')
   await page.evaluate(() => {
     window.dispatchEvent(new Event('blur'))
