@@ -1,3 +1,5 @@
+import { hash } from 'node:crypto'
+import { readFile } from 'node:fs/promises'
 import { expect, test as base } from '@playwright/test'
 import { preview } from 'vite'
 
@@ -36,8 +38,11 @@ test('стартовая страница и все её ресурсы загр
   })
 
   await page.goto(previewURL)
+  // В собранном HTML имена CSS и JS уже содержат хеши их содержимого.
+  const buildId = hash('sha256', await readFile('dist/index.html'))
   await testInfo.attach('Загрузка', {
     body: [
+      `Сборка (SHA-256 index.html) — ${buildId}`,
       `Chromium ${browser.version()}`,
       ...resources,
       `Ошибок — ${errors.length}`,
@@ -47,7 +52,8 @@ test('стартовая страница и все её ресурсы загр
   })
   await expect(page).toHaveURL(/\/dead-moroz\/$/)
   await expect(page.getByRole('heading', { name: 'DEAD MOROZ' })).toBeVisible()
-  await expect(page.locator('time')).toHaveText('23:57:30')
+  await expect(page.getByLabel('Начало забега')).toHaveText('23:57:30')
+  await expect(page.getByText('Доживи до полуночи. Игрушки превращают ёлку в оружие.')).toBeVisible()
   expect(await page.evaluate(() => '__GAME_DEBUG__' in window)).toBe(false)
   expect(errors).toEqual([])
 })

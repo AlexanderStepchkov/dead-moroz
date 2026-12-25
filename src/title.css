@@ -47,6 +47,7 @@ h1 {
 
 p {
   margin: 1em auto;
+  white-space: pre-line;
   color: #daedf4;
   font-size: clamp(1rem, 4vmin, 2rem);
   line-height: 1.45;

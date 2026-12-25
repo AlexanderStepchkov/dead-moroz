@@ -1,7 +1,9 @@
 import { slice } from './content/slice'
+import { title } from './content/title'
 
 // Нулевая отметка UTC — полночь. Часовой пояс игрока на начало забега не влияет.
 const start = new Date(-slice.durationSec * 1000)
-document.querySelector('time')!.textContent = start.toLocaleTimeString('ru-RU', {
-  timeZone: 'UTC',
-})
+const clock = document.querySelector('time')!
+clock.setAttribute('aria-label', title.startLabel)
+clock.textContent = start.toLocaleTimeString('ru-RU', { timeZone: 'UTC' })
+document.querySelector('main p')!.textContent = title.goal
