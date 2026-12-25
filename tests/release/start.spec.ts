@@ -1,5 +1,5 @@
 import { hash } from 'node:crypto'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { expect, test as base } from '@playwright/test'
 import { preview } from 'vite'
 
@@ -59,4 +59,30 @@ test('стартовая страница и все её ресурсы загр
   await expect(page.getByText('Доживи до полуночи. Игрушки превращают ёлку в оружие.')).toBeVisible()
   expect(await page.evaluate(() => '__GAME_DEBUG__' in window)).toBe(false)
   expect(errors).toEqual([])
+})
+
+test('флаг ручного режима не открывает диагностику и не останавливает часы в production', async ({
+  page, previewURL,
+}) => {
+  await page.clock.install()
+  await page.goto(previewURL + '?debug=manual')
+  await page.getByRole('button', { name: 'Играть' }).click()
+  const clock = page.getByLabel('Игровые часы')
+  await expect(clock).toBeVisible()
+  await expect(clock).not.toHaveText('23:57:30')
+  expect(await page.evaluate(() => '__GAME_DEBUG__' in window)).toBe(false)
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('button', { name: 'Продолжить' })).toBeVisible()
+  const paused = await clock.textContent()
+  await page.clock.runFor(2000)
+  await expect(clock).toHaveText(paused!)
+  await page.getByRole('button', { name: 'Продолжить' }).click()
+  await page.clock.runFor(1100)
+  await expect(clock).not.toHaveText(paused!)
+
+  for (const name of await readdir('dist/assets')) {
+    if (name.endsWith('.js')) {
+      expect(await readFile('dist/assets/' + name, 'utf8')).not.toMatch(/__GAME_DEBUG__|Unknown glade scenario|debug=manual/)
+    }
+  }
 })

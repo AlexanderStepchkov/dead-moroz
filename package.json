@@ -11,7 +11,8 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json",
     "test": "vitest run",
-    "test:release": "playwright test",
+    "test:e2e": "playwright test tests/e2e",
+    "test:release": "playwright test tests/release",
     "build": "vite build",
     "preview": "vite preview"
   },
