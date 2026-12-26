@@ -68,7 +68,7 @@ test('флаг ручного режима не открывает диагно�
 
   for (const name of await readdir('dist/assets')) {
     if (name.endsWith('.js')) {
-      expect(await readFile('dist/assets/' + name, 'utf8')).not.toMatch(/__GAME_DEBUG__|Unknown glade scenario|debug=manual|showSample|Заряд метели/)
+      expect(await readFile('dist/assets/' + name, 'utf8')).not.toMatch(/__GAME_DEBUG__|Unknown glade scenario|debug=manual|showSample|debug=art/)
     }
   }
 })

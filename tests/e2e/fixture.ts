@@ -17,3 +17,4 @@ export const test = base.extend<{ devURL: string }>({
     }
   },
 })
+export { expect }

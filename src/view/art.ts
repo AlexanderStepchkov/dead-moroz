@@ -5,8 +5,9 @@ export async function showSample(stage: HTMLElement, image: HTMLImageElement, ti
   await image.decode()
   const ctx = stage.querySelector('canvas')!.getContext('2d')!
   const scene = new URLSearchParams(location.search).get('scene')
-  const elapsed = scene === 'carry' ? 3 : scene === 'pulse' ? 6 : 0
-  postcard(ctx, image, scene)
+  const ball = scene === 'carry' ? 'carried' : scene === 'pulse' ? 'delivered' : 'ground'
+  const elapsed = { ground: 0, carried: 3, delivered: 6 }[ball]
+  postcard(ctx, image, ball, scene === 'crowd')
   const header = stage.querySelector('header')!
   const clock = header.querySelector('time')!
   clock.textContent = timeAt(85 + elapsed)
@@ -17,7 +18,7 @@ export async function showSample(stage: HTMLElement, image: HTMLImageElement, ti
     <div>Рывок · ${elapsed ? 'готов' : '2 с'}<br><b>Пробел</b></div>
     <div>Игрушки · ${12 - elapsed} с</div>
     <div>Метель · 75%<br><progress aria-label="Заряд метели" value="75" max="100"></progress> <b>Q</b></div>
-    <div>Посох II · Шар ${scene === 'pulse' ? 'II' : 'I'}<br>Звук выкл. · Esc</div>`
+    <div>Посох II · Шар ${ball === 'delivered' ? 'II' : 'I'}<br>Звук выкл. · Esc</div>`
   header.children[2].prepend(clock)
   stage.hidden = false
 }

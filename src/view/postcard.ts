@@ -23,11 +23,11 @@ function positions(crowd: boolean) {
   return elves.sort((a, b) => a[1] - b[1])
 }
 
-export function postcard(ctx: CanvasRenderingContext2D, image: HTMLImageElement, scene: string | null) {
+export function postcard(ctx: CanvasRenderingContext2D, image: HTMLImageElement, ball: 'ground' | 'carried' | 'delivered', crowd: boolean) {
   const { at, shape, ring, fir, elf, deer, boss, toy } = brushes(ctx)
-  const elves = positions(scene === 'crowd')
+  const elves = positions(crowd)
   const tree: Point = [640, 392]
-  const hero: Point = scene === 'carry' ? [434, 300] : [659, 378]
+  const hero: Point = ball === 'carried' ? [434, 300] : [659, 378]
   const stag: Point = [297, 422]
   const claus: Point = [1060, 239]
   const ink = '#17283d'
@@ -66,18 +66,23 @@ export function postcard(ctx: CanvasRenderingContext2D, image: HTMLImageElement,
     at(x, y, () => shape('M0 -9L6 0L0 9L-6 0Z', '#67eaff', '#20567c'))
   }
   at(...tree, fir)
-  if (scene === 'pulse') at(621, 318, () => ring(8, '#d73932', gold, 3))
+  if (ball === 'delivered') at(621, 318, () => ring(8, '#d73932', gold, 3))
   at(...claus, boss)
   for (const point of elves) at(...point, elf)
   at(...stag, deer)
 
-  if (scene === 'pulse') {
+  if (ball === 'delivered') {
     at(...tree, () => {
       ring(156, '#fff8cc38', gold, 8)
       ring(150, 'transparent', ice, 4)
-      for (let i = 0; i < 24; i++) {
-        ctx.rotate(Math.PI / 12)
-        shape('M0 -188L5 -165L0 -158L-5 -165Z', ice, gold)
+      for (let i = 0; i < 12; i++) {
+        ctx.rotate(Math.PI / 6)
+        at(0, -177, () => {
+          for (let ray = 0; ray < 3; ray++) {
+            ctx.rotate(Math.PI / 3)
+            shape('M0 -8V8', 'transparent', ice, 3)
+          }
+        })
       }
     })
   } else at(...hero, () => {
@@ -114,8 +119,8 @@ export function postcard(ctx: CanvasRenderingContext2D, image: HTMLImageElement,
     ctx.textAlign = 'center'
     ctx.fillText('ОТМЕНЕНО', 0, 6, 112)
   })
-  if (scene === 'carry') at(hero[0], hero[1] - 97, () => toy(true), .55)
-  else if (scene !== 'pulse') at(143, 291, () => toy(true))
+  if (ball === 'carried') at(hero[0], hero[1] - 97, () => toy(true), .55)
+  else if (ball === 'ground') at(143, 291, () => toy(true))
   at(1112, 511, () => toy(false))
 
   at(...hero, () => {

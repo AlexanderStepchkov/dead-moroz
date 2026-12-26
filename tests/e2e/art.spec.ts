@@ -1,5 +1,4 @@
-import { expect } from '@playwright/test'
-import { test } from './dev'
+import { expect, test } from './fixture'
 
 test('T15 · примерка на поляне с панелью показателей', async ({ page, devURL }) => {
   let quiet = ''
@@ -29,7 +28,7 @@ test('T15 · при доставке срок второй игрушки про
   for (const [scene, seconds, rank] of [['carry', '9', 'I'], ['pulse', '6', 'II']]) {
     await page.goto(devURL + '?debug=art&scene=' + scene)
     await expect(page.getByText('Игрушки · ' + seconds + ' с')).toBeVisible({ timeout: 2000 })
-    await expect(page.locator('header')).toContainText('Шар ' + rank)
+    await expect(page.getByText(new RegExp('Шар ' + rank + '(?!I)'))).toBeVisible()
     await page.screenshot({ path: 'artifacts/T15-' + scene + '.png' })
   }
 })

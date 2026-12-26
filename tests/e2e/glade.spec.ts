@@ -1,5 +1,4 @@
-import { expect } from '@playwright/test'
-import { test } from './dev'
+import { expect, test } from './fixture'
 
 test('поляна, физические клавиши, пауза и повтор маршрута', async ({ page, devURL }) => {
   await page.goto(devURL)
