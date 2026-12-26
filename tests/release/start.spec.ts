@@ -48,6 +48,8 @@ test('стартовая страница и все её ресурсы загр
 test('флаг ручного режима не открывает диагностику и не останавливает часы в production', async ({
   page, previewURL,
 }) => {
+  await page.goto(previewURL + '?debug=art&scene=crowd')
+  await expect(page.getByRole('button', { name: 'Играть' })).toBeVisible()
   await page.clock.install()
   await page.goto(previewURL + '?debug=manual')
   await page.getByRole('button', { name: 'Играть' }).click()
@@ -66,7 +68,7 @@ test('флаг ручного режима не открывает диагно�
 
   for (const name of await readdir('dist/assets')) {
     if (name.endsWith('.js')) {
-      expect(await readFile('dist/assets/' + name, 'utf8')).not.toMatch(/__GAME_DEBUG__|Unknown glade scenario|debug=manual/)
+      expect(await readFile('dist/assets/' + name, 'utf8')).not.toMatch(/__GAME_DEBUG__|Unknown glade scenario|debug=manual|showSample|Заряд метели/)
     }
   }
 })

@@ -3,7 +3,7 @@ import { field, type Direction } from '../run/run'
 const ink = '#17283d'
 const snow = '#fff8e6'
 
-function paintGlade(ctx: CanvasRenderingContext2D) {
+export function paintGlade(ctx: CanvasRenderingContext2D) {
   const { width, height, hud } = field
   const sky = ctx.createRadialGradient(550, 340, 60, 640, 420, 720)
   sky.addColorStop(0, '#d6e9ed')

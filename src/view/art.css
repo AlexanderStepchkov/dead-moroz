@@ -1,0 +1,17 @@
+.sample {
+  grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+  padding: 0 1cqw;
+  font: 600 1.48cqw/1.28 system-ui;
+  white-space: nowrap;
+}
+.sample div { text-align: center; }
+.sample time { letter-spacing: .06em; font-size: 2.25cqw; }
+.sample time::before, .sample time::after { display: none; }
+.sample progress {
+  width: 8cqw;
+  height: 1cqw;
+  vertical-align: middle;
+  accent-color: #65cfea;
+}
+.sample progress[aria-label="Здоровье"] { accent-color: #fb6455; }
+.sample b { color: #ffd476; }

@@ -101,6 +101,12 @@ if (import.meta.env.DEV && new URLSearchParams(location.search).get('debug') ===
   installDebug(start, () => run, direction, render)
 }
 
+if (import.meta.env.DEV && new URLSearchParams(location.search).get('debug') === 'art') {
+  const { showSample } = await import('./view/art')
+  menu.hidden = true
+  await showSample(stage, titleHero, timeAt)
+}
+
 function frame(now: number) {
   if (!manual && run?.frame(now, direction)) render()
   requestAnimationFrame(frame)

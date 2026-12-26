@@ -64,3 +64,32 @@
 Use case: stylized-concept. Asset type: one beautiful iconic fully isolated game hero sprite, used both as a large cover character and tiny at 72px tall. Real transparent background PNG, portrait aspect. Draw one original Russian fairy tale Ded Moroz (Grandfather Frost), a powerful kindly stern wizard, full body from hat to both boots, moving forcefully toward viewer's LEFT in a confident forward stride, three-quarter view. Large expressive face, ruddy red cheeks, furrowed determined brows, immense flowing white moustache and bold sweeping snow-white beard with icy shadow, bright azure blue traditional round low fur-trimmed hat with gold star, long regal BLUE winter coat almost down to his boots with very thick white fur trim, gold folkloric patterns of snowflakes and angular geometric folk embroidery along hem, vermilion red sash belt flying toward the right, blue mittens, felt boots. In one hand a big straight long gold and blue magic staff held on LEFT side of composition with an oversized faceted light icy blue SIX pointed snowflake on top. Other fist clenched at his side. Exciting bold heroic silhouette, slight low-angle-at-eye-level view. Style of a gorgeous vintage Russian winter New Year illustrated postcard, lubok woodcut meets bold stylish hand-inked comic shape design, thick midnight navy ink outlines, flat screenprinted vivid blue/cobalt, turquoise highlights, ivory snow whites, red and golden yellow; gouache on paper subtle printed ink grain, simplified graphic shadows. Crisp big forms, compact aspect ratio of figure, warm light upper left. Highly polished commercial game art. Transparent empty backdrop, NO ground, no drop shadow, no scenery, no frame, no typography, no text, no loose confetti or snowflakes floating or aura. The silhouette fully inside image and feet visible.
 
 </details>
+
+## T15 · [#5](https://github.com/AlexanderStepchkov/dead-moroz/issues/5) · примерка экрана
+
+26.12.2026 · Один ракурс, seed 42. Статичные состояния для оценки стиля. В толпе 59 эльфов и олень, отдельно показан черновой Satan Claus. Цифры в DOM-панели и клавиша Q демонстрационные. Часы используют формат и длительность среза. Бой, ввод и звук здесь не запущены. На T16 повторить в настоящем бою и проверить с владельцем, как быстро удаётся найти героя и прочитать угрозы. Решение по стилю и G2 остаётся открытым.
+
+| Сцена | 1280 × 720 | 960 × 540 |
+| --- | --- | --- |
+| Выбор пути | [Спокойный кадр](checks/T15-quiet-1280.png) | [Спокойный кадр](checks/T15-quiet-960.png) |
+| Толпа | [60 врагов](checks/T15-crowd-1280.png) | [60 врагов](checks/T15-crowd-960.png) · [без цвета](checks/T15-gray.png) |
+
+![Примерка с толпой](checks/T15-crowd-960.png)
+
+[Выбор пути](checks/T15-quiet-1280.png) → [шар над героем](checks/T15-carry.png) → [разряд и шар II](checks/T15-pulse.png). Общий срок подбора у часов убывает с 12 до 9 и 6 с. Круг и ромб внутри гладкой рамки различают игрушки. Таран отмечен стрелкой с шевронами, печать — частыми зубцами и поперечной полосой.
+
+**Опоры** даны от верхнего левого угла в масштабе 1280 × 720. Для 960 × 540 умножить на 0,75. Тени отмечают линию ног.
+
+| Фигура | Опора (x, y) | Высота, px |
+| --- | --- | --- |
+| Дед Мороз | (659, 378), с грузом (434, 300) | 72 |
+| Ёлка | (640, 392) | 155 |
+| Эльф | например (345, 244) | 43 |
+| Олень | (297, 422) | 62 |
+| Satan Claus | (1060, 239) | 112 |
+
+**Слои** идут от поляны и углов рамки к теням, кругу возврата и опыту. Затем идут ёлка, босс, эльфы по возрастанию Y и олень. Поверх — импульс или разряд, полоса тарана, печать, игрушки, герой с белой обводкой и DOM-панель.
+
+**Реестр от 26.12.2026.** Герой — тот же PNG T03 с указанными выше условиями. Остальная графика оригинальная, нарисована Codex для проекта на Canvas 2D. Исходники — [поляна T05](../src/view/glade.ts), [фигуры и игрушки](../src/view/figures.ts), [орнамент, тени, эффекты и композиция](../src/view/postcard.ts), [панель](../src/view/art.ts) и [стили](../src/view/art.css). Шрифты системные. Внешних файлов и новых требований к атрибуции не добавлено. Все семь PNG — локальные снимки Playwright без обработки, серый вариант снят через CSS grayscale. Только для внутренней оценки.
+
+Для просмотра запустить `npm run dev` и открыть `/?debug=art&scene=quiet`. Варианты `scene` — `quiet`, `crowd`, `carry`, `pulse`. Для пересъёмки выполнить `npx playwright test tests/e2e/art.spec.ts`, результат в `artifacts/T15-*.png`. Проверено на Windows, Node 24.12.0, npm 11.11.0 в headless Chromium. В production примерка исключена.
